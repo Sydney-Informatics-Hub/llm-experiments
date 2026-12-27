@@ -19,13 +19,15 @@ from typing import Callable, Union, Any
 import functools
 from dataclasses import dataclass
 
-from langchain.llms import OpenAI
-from langchain.chat_models import ChatOpenAI
-from langchain.callbacks.openai_info import (
+from langchain_openai import OpenAI
+from langchain_openai import ChatOpenAI
+from langchain_community.callbacks.openai_info import (
+    TokenType,
     get_openai_token_cost_for_model,
 )
 import tiktoken
-from langchain.schema import LLMResult, BaseMessage
+from langchain_core.messages import BaseMessage
+from langchain_core.outputs import LLMResult
 
 __all__ = ['tikdollar', 'TikDollar']
 
@@ -123,7 +125,7 @@ def tikdollar(cost_threshold: float, raise_err: bool = True, verbose: bool = Fal
             num_input_tokens = count_input_tokens(llm.model_name, prompt)
             cost = get_openai_token_cost_for_model(
                 model_name=llm.model_name, num_tokens=num_input_tokens,
-                is_completion=False
+                token_type=TokenType.PROMPT
             )
             # before you send: output tokens
             if isinstance(llm, OpenAI):
@@ -139,7 +141,7 @@ def tikdollar(cost_threshold: float, raise_err: bool = True, verbose: bool = Fal
                 raise NotImplementedError(ERR_UNSUPPORTED_MODELS)
             cost += get_openai_token_cost_for_model(
                 model_name=llm.model_name, num_tokens=num_output_tokens,
-                is_completion=True,
+                token_type=TokenType.COMPLETION,
             )
 
             # before you send: cost threshold
@@ -165,10 +167,10 @@ def tikdollar(cost_threshold: float, raise_err: bool = True, verbose: bool = Fal
             total_tokens = token_usage.get('total_tokens')
             num_output_tokens = total_tokens - num_input_tokens
             cost = get_openai_token_cost_for_model(
-                model_name=llm.model_name, num_tokens=num_input_tokens, is_completion=False
+                model_name=llm.model_name, num_tokens=num_input_tokens, token_type=TokenType.PROMPT
             )
             cost += get_openai_token_cost_for_model(
-                model_name=llm.model_name, num_tokens=num_output_tokens, is_completion=True
+                model_name=llm.model_name, num_tokens=num_output_tokens, token_type=TokenType.COMPLETION
             )
             if verbose: print(f"{'Actual cost after request:'.ljust(40)} "
                               f"Input = {num_input_tokens} tokens\t"
