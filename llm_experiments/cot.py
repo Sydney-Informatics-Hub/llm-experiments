@@ -7,8 +7,8 @@ https://arxiv.org/abs/2201.11903
 import sys
 import random
 
-from langchain.prompts import PromptTemplate, FewShotPromptTemplate
-from langchain.llms import OpenAI
+from langchain_core.prompts import PromptTemplate, FewShotPromptTemplate
+from langchain_openai import OpenAI
 from typing import Optional
 
 __all__ = ['create_cot_prompt_example', 'create_cot_prompt_template',

@@ -8,11 +8,12 @@ packages = [{include = "llm_experiments"}]
 license = "MIT"
 
 [tool.poetry.dependencies]
-python = "^3.10"
-langchain = "^0.0.200"
-urllib3 = "^1.26.1"
+python = "^3.11.5"
+langchain-core = "^1.0"
+langchain-openai = "^1.0"
+urllib3 = "^2.8.0"
 toml = "^0.10"
-tiktoken = "^0.4.0"
+tiktoken = ">=0.7"
 
 
 [build-system]
