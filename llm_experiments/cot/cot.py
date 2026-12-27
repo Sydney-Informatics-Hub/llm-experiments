@@ -9,7 +9,7 @@ import random
 from pathlib import Path
 from typing import Optional
 from collections import Counter
-from langchain.prompts import PromptTemplate, FewShotPromptTemplate
+from langchain_core.prompts import PromptTemplate, FewShotPromptTemplate
 
 from llm_experiments.utils.tikdollar import count_input_tokens
 

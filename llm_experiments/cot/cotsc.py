@@ -15,14 +15,15 @@ from pathlib import Path
 from typing import Optional, Union
 
 import toml
-from langchain.schema import Generation, OutputParserException
-from langchain.llms.base import BaseLLM
-from langchain.chat_models.base import BaseChatModel
-from langchain.llms import OpenAI
-from langchain.chat_models import ChatOpenAI
-from langchain.prompts.chat import HumanMessagePromptTemplate, BaseMessagePromptTemplate
-from langchain.schema import LLMResult, BaseMessage
-from langchain.output_parsers import PydanticOutputParser
+from langchain_core.exceptions import OutputParserException
+from langchain_core.outputs import Generation, LLMResult
+from langchain_core.language_models.llms import BaseLLM
+from langchain_core.language_models.chat_models import BaseChatModel
+from langchain_openai import OpenAI
+from langchain_openai import ChatOpenAI
+from langchain_core.prompts.chat import HumanMessagePromptTemplate, BaseMessagePromptTemplate
+from langchain_core.messages import BaseMessage
+from langchain_core.output_parsers import PydanticOutputParser
 from pydantic import BaseModel, Field
 
 from llm_experiments.utils import prompt_check
@@ -137,13 +138,10 @@ class CoTSC(object):
         self.parser = parser
 
         if model in ('gpt-3.5-turbo', 'gpt-3.5-turbo-16k', 'gpt-4'):
-            model_kwargs = sampling_scheme.openai()
-            del model_kwargs['temperature']
             self.llm = ChatOpenAI(
                 model_name=model,
                 n=n_completions,
-                temperature=sampling_scheme.temperature,
-                model_kwargs=model_kwargs,
+                **sampling_scheme.openai(),
             )
             # todo: perhaps there is a better way instead of re-introducing the input variables?
             input_kwargs = {inp: f"{{{inp}}}" for inp in self.prompt.input_variables}
