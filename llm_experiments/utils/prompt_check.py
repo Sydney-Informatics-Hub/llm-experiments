@@ -11,7 +11,7 @@ assert passed, reasons
 """
 import sys
 from typing import Union
-from langchain.schema import BaseMessage
+from langchain_core.messages import BaseMessage
 
 PASSED = bool
 
